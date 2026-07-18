@@ -11,7 +11,7 @@ migraine["date"] = pd.to_datetime(migraine["date"])
 
 
 weather = pd.read_csv("data/weather_daily.csv")
-weather["date"] = pd.to_datetime(weather["date"])\
+weather["date"] = pd.to_datetime(weather["date"])
 
 calendar = pd.DataFrame({
     "date": pd.date_range(
@@ -34,10 +34,6 @@ df = pd.merge(
     how="left"
 )
 
-df["record_available"] = df["мигрень"].notna().astype(int)
-
-
-
 print(df.shape)
 
 df["year_month"] = df["date"].dt.to_period("M")
@@ -46,12 +42,6 @@ print(
     df.groupby("year_month").size()
 )
 
-# Проверка отображения недостающих данных 
-print(df[
-    (df["date"] >= "2025-07-20") &
-        (df["date"] <= "2025-09-25")
-    ][["date", "мигрень", "record_available"]]
-)
 weather_columns = [
     "temperature_mean",
     "wind_speed_10m_mean",
@@ -84,8 +74,24 @@ df = df.rename(columns={
     "вс": "sunday"
 })
 
+
+df["record_available"] = df["normal"].notna().astype(int)
+
+# Если день заполнен, но мигрень не отмечена — считаем 0
+df.loc[
+    df["record_available"] == 1,
+    "migraine"
+] = df.loc[
+    df["record_available"] == 1,
+    "migraine"
+].fillna(0)
+
+
+print(df["record_available"].value_counts())
 df.to_csv("data/migraine_weather_dataset.csv", index=False)
 
-print(df.info())
-print(df.isna().sum())
-print(df["temperature_2m"].head())
+
+print(df[
+    (df["date"] >= "2025-07-20") &
+    (df["date"] <= "2025-09-25")
+][["date", "migraine", "normal", "record_available"]])
