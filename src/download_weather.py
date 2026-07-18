@@ -26,11 +26,7 @@ response = requests.get(url)
 
 data = response.json()
 
-print(data.keys())
-
 hourly = pd.DataFrame(data["hourly"])
-
-hourly["time"] = pd.to_datetime(hourly["time"])
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -43,46 +39,4 @@ hourly.to_csv(
     index=False
 )
 
-hourly["date"] = hourly["time"].dt.date
-
-
-hourly = hourly[['date', 'time', 'temperature_2m', 'wind_speed_10m', 'wind_speed_100m',
-       'surface_pressure', 'relative_humidity_2m', 'precipitation',
-       'wind_gusts_10m', 'cloud_cover']]
-
-daily_weather = hourly.groupby('date').agg({
-    'temperature_2m': 'mean',
-    'wind_speed_10m': 'mean',
-    'wind_speed_100m': 'mean',
-    'surface_pressure': [
-        'mean',
-        'min',
-        'max' ], 
-    'relative_humidity_2m': 'mean',
-    'precipitation': 'sum',
-    'wind_gusts_10m': 'max',
-    'cloud_cover': 'mean'
-}).reset_index()
-
-daily_weather['pressure_change_24h'] = (
-    daily_weather['surface_pressure']['mean'] - 
-    daily_weather['surface_pressure']['mean'].shift(1)
-)
-
-daily_weather['pressure_change_48h'] = (
-    daily_weather['surface_pressure']['mean'] - 
-    daily_weather['surface_pressure']['mean'].shift(2)
-)
-
-daily_weather["pressure_drop"] = (
-    daily_weather["pressure_change_24h"] < -8
-).astype(int)
-
-daily_weather = daily_weather.round(1)
-daily_weather.to_csv(
-    DATA_DIR / "weather_daily.csv", index=False)
-
-
-print(hourly.head())
-print(daily_weather.head())
-
+print("Weather data downloaded and saved to weather_hourly.csv")
