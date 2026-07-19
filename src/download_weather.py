@@ -39,4 +39,7 @@ hourly.to_csv(
     index=False
 )
 
+print(BASE_DIR)
+print(DATA_DIR)
+
 print("Weather data downloaded and saved to weather_hourly.csv")

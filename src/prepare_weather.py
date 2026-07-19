@@ -11,10 +11,13 @@ hourly["time"] = pd.to_datetime(hourly["time"])
 
 hourly["date"] = hourly["time"].dt.date
 
+# date first 
 
 hourly = hourly[['date', 'time', 'temperature_2m', 'wind_speed_10m', 'wind_speed_100m',
        'surface_pressure', 'relative_humidity_2m', 'precipitation',
        'wind_gusts_10m', 'cloud_cover']]
+
+# create daily weather data by aggregating hourly data
 
 daily_weather = hourly.groupby('date').agg({
     'temperature_2m': 'mean',
