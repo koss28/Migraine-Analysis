@@ -86,13 +86,13 @@ Excel → Python → Анализ → Графики → PDF отчет
 - рекомендации для дальнейшего сбора данных.
 ## Ключевые графики
 - количество приступов по месяцам;
-![alt text](image.png)
+ ![alt text](images/monthly_migraine_rate.png)
 - распределение приступов по времени суток;
-![alt text](image-1.png)
+ ![alt text](images/attack_time_distribution.png)
 - распределение приступов по тяжести;
-![alt text](image-2.png)
+ ![alt text](images/severity_distribution.png)
 - heatmap calendar.
-![alt text](image-3.png)
+ ![alt text](images/calendar_heatmap.png)
 
 ## Основные выводы
 - Ночные приступы мигрени были со значительно большей тяжестью по сравнению с неночными приступами.
