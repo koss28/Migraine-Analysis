@@ -1,145 +1,194 @@
-# Анализ мигреней
+# Migraine Analysis
 
-## Цель проекта:
-Структурировать и визуализировать приступы мигреней для предоставления врачу более читаемых данных, проверить эффективность лечения и зависимостей приступов от внешних факторов.
+## Project Objective
 
-## Описание данных:
-Исследование построено на данных о случившихся приступах мигрени в период с 01/12/2024 по 18/07/2026 (1,5 года).
-В данных учтено: 
-    - время приступа:
-         - дата; 
-         - выходной или будний день; 
-         - ночь, утро, день-вечер.
-    - интенсивность боли: 
-        - нормальная 0-3; 
-        - средняя 4-7; 
-        - сильная 7-10. 
-            *Также, приступ с "нормальной" интенсивностью проходит принятием 0,25 грамм суматриптана, остальные - нет.*
+To organize and visualize migraine attacks in order to provide physicians with clearer and more structured data, evaluate treatment effectiveness, and investigate possible associations between migraine attacks and environmental factors.
 
+## Dataset Description
 
-## Используемые технологии
-- **Python** — основной язык анализа данных.
-- **Pandas** — обработка, очистка и объединение данных.
-- **NumPy** — математические операции и вычисления.
-- **Matplotlib / Seaborn** — визуализация данных.
-- **SciPy / Statsmodels** — статистический анализ и проверка гипотез.
-- **Open-Meteo API** — получение исторических погодных данных.
-- **Excel** — первоначальный сбор данных о мигренях.
-- **Jupyter Notebook** — проведение исследования и документирование результатов.
-- **Git / GitHub** — хранение кода и управление версиями.
+This study is based on self-recorded migraine attacks collected between **01/12/2024 and 18/07/2026** (approximately 1.5 years).
 
-## Ход исследования
-### 1. Сбор данных
-- Сбор ежедневной статистики мигреней в Excel.
-- Добавление информации о времени возникновения, интенсивности и длительности приступов.
-- Получение исторических погодных данных для региона Dole, France.
+The dataset includes:
 
-### 2. Подготовка данных
-- Проверка пропущенных значений.
-- Приведение форматов даты.
-- Объединение данных о мигренях и погоде.
-- Создание дополнительных признаков:
-  - изменение атмосферного давления;
-  - температура;
-  - влажность;
-  - день недели;
-  - сезон.
+- Attack timing:
+  - date;
+  - weekday or weekend;
+  - nighttime, morning, daytime-evening.
 
-### 3. Исследовательский анализ данных (EDA)
-Анализ:
-- частоты мигреней по месяцам;
-- распределения по времени суток;
-- тяжести приступов;
-- зависимости от дня недели;
-- сезонных изменений.
+- Pain intensity:
+  - mild (0–3);
+  - moderate (4–7);
+  - severe (7–10).
 
-Создание визуализаций:
-- временные графики;
-- календарная тепловая карта;
-- распределение приступов;
-- скользящее среднее.
+*Migraine attacks classified as "mild" were successfully relieved by taking 0.25 g of sumatriptan, whereas moderate and severe attacks required additional treatment.*
 
-### 4. Проверка гипотез
-Исследование следующих вопросов:
-- Влияет ли атмосферное давление на вероятность возникновения мигрени?
-- Увеличивается ли риск приступа при резком изменении давления?
-- Изменилась ли частота мигреней после изменения терапии?
-- Есть ли статистически значимые различия между периодами?
+---
 
-Используемые методы:
-- описательная статистика;
-- корреляционный анализ;
+## Technologies Used
+
+- **Python** — primary programming language for data analysis.
+- **Pandas** — data cleaning, processing, and merging.
+- **NumPy** — mathematical operations and numerical computations.
+- **Matplotlib / Seaborn** — data visualization.
+- **SciPy / Statsmodels** — statistical analysis and hypothesis testing.
+- **Open-Meteo API** — historical weather data.
+- **Excel** — initial migraine diary data collection.
+- **Jupyter Notebook** — research workflow and documentation.
+- **Git / GitHub** — version control and source code management.
+
+---
+
+## Research Workflow
+
+### 1. Data Collection
+
+- Daily migraine diary recorded in Excel.
+- Recording attack timing, severity, and duration.
+- Downloading historical weather data for Dole, France.
+
+### 2. Data Preparation
+
+- Checking missing values.
+- Converting date formats.
+- Merging migraine and weather datasets.
+- Creating additional features:
+  - atmospheric pressure change;
+  - temperature;
+  - humidity;
+  - weekday;
+  - season.
+
+### 3. Exploratory Data Analysis (EDA)
+
+Analysis included:
+
+- monthly migraine frequency;
+- attack distribution by time of day;
+- migraine severity;
+- weekday versus weekend comparison;
+- seasonal patterns.
+
+Visualizations created:
+
+- time-series plots;
+- calendar heatmap;
+- attack distribution charts;
+- moving average.
+
+### 4. Hypothesis Testing
+
+Research questions:
+
+- Does atmospheric pressure influence migraine occurrence?
+- Does a rapid pressure drop increase migraine risk?
+- Did migraine frequency change after treatment modification?
+- Are there statistically significant differences between different periods?
+
+Methods used:
+
+- descriptive statistics;
+- correlation analysis;
 - Fisher's exact test;
 - odds ratio;
-- анализ последовательностей (streak analysis).
+- streak analysis.
 
-### 5. Автоматизация
-Создание автоматического процесса:
-Excel → Python → Анализ → Графики → PDF отчет
-После добавления новых данных достаточно обновить Excel-файл и запустить скрипт для получения нового квартального отчета.
+### 5. Automation
 
-### 6. Результаты
-Подготовка отчета:
-- основные статистические показатели;
-- найденные закономерности;
-- ограничения исследования;
-- рекомендации для дальнейшего сбора данных.
-## Ключевые графики
+Automated workflow:
 
-- количество приступов по месяцам
+**Excel → Python → Data Cleaning → Analysis → Visualizations → PDF Report**
 
-  ![alt text](images/monthly_migraine_rate.png)
+After adding new diary entries to the Excel file, running the script automatically generates an updated quarterly report.
 
-- распределение приступов по времени суток
+### 6. Results
 
-  ![alt text](images/attack_time_distribution.png)
+The final report includes:
 
-- распределение приступов по тяжести
+- descriptive statistics;
+- identified patterns;
+- study limitations;
+- recommendations for future data collection.
 
-   ![alt text](images/severity_distribution.png)
+---
 
-- heatmap calendar
-  ![alt text](images/calendar_heatmap.png)
+## Key Visualizations
 
-## Основные выводы
-- Ночные приступы мигрени были со значительно большей тяжестью по сравнению с неночными приступами.
-- Средняя или сильная интенсивность наблюдалась в 52,2% ночных приступов по сравнению с 6,9% неночных приступов.
-- Точный критерий Фишера подтвердил статистически значимую связь между временем возникновения приступа и его тяжестью (p < 0,001).
-- Значение Odds Ratio = 14,67 указывает на сильную ассоциацию между ночными приступами и повышенной тяжестью мигрени: ночные приступы имели примерно в 14,7 раза больше шансов быть средней или сильной интенсивности.
+### Monthly migraine frequency
 
-Среднее изменение давления за 24 часа не показало выраженной связи с возникновением мигрени.
-Корреляция между абсолютным изменением давления и мигренью была практически нулевая.
-Сильное падение давления (>5 hPa за 24 часа) не увеличивало частоту мигрени.
+![Monthly migraine frequency](images/monthly_migraine_rate.png)
 
-Комбинация сильного ветра и резкого изменения давления также не увеличивала вероятность мигрени, влияние ветра на мигрень в данной выборке не обнаружено.
+### Attack distribution by time of day
 
-Температура показала наиболее заметный сигнал.
-Частота мигрени по температурным диапазонам:
-(<0°C)    =	64.5%
-(0–10°C)  =	41.1%
-(10–20°C) =	38.0%
-(20–30°C) =	38.9%
-(>30°C)   =	25.0%
+![Attack time distribution](images/attack_time_distribution.png)
 
-Холодные дни имели значительно более высокую частоту мигрени.
-Жара не показала роста риска, но количество наблюдений было слишком маленьким.
+### Migraine severity distribution
 
-В данной выборке:
-- Температура (особенно холод) показала наиболее заметную связь с мигренью.
-- Падение давления не подтвердило ожидаемую гипотезу.
-- Ветер не показал выраженного влияния.
-Для подтверждения результатов нужны статистические тесты и учет других факторов:
-сезонность; влажность; солнечный свет; сон.
+![Severity distribution](images/severity_distribution.png)
 
-## Идеи для дальнейшего развития
-Дальнейший сбор данных.
-Интеграция данных с часов Garmin:
-Дополнительные показатели:
-- продолжительность и качество сна;
-- вариабельность сердечного ритма (HRV);
-- пульс в состоянии покоя;
-- уровень стресса;
-- тренировочная нагрузка.
+### Calendar heatmap
 
-Цель:
-Выявить физиологические изменения за 24–72 часа до возникновения приступа.
+![Calendar heatmap](images/calendar_heatmap.png)
+
+---
+
+## Main Findings
+
+- Nighttime migraine attacks were associated with significantly greater severity compared with non-nighttime attacks.
+- Moderate or severe attacks occurred in **52.2%** of nighttime episodes compared with **6.9%** of non-nighttime episodes.
+- Fisher's exact test confirmed a statistically significant association between attack timing and migraine severity (**p < 0.001**).
+- An **Odds Ratio of 14.67** indicates a strong association between nighttime attacks and increased migraine severity. Nighttime attacks had approximately **14.7 times higher odds** of being moderate or severe.
+
+Average atmospheric pressure change over 24 hours showed no meaningful association with migraine occurrence.
+
+The correlation between absolute pressure change and migraine occurrence was close to zero.
+
+A strong pressure drop (**>5 hPa within 24 hours**) did not increase migraine frequency.
+
+The combination of strong wind and rapid pressure changes also did not increase migraine probability, and no measurable association between wind conditions and migraine occurrence was observed.
+
+Temperature showed the strongest environmental signal.
+
+Migraine frequency by temperature range:
+
+- **<0°C:** 64.5%
+- **0–10°C:** 41.1%
+- **10–20°C:** 38.0%
+- **20–30°C:** 38.9%
+- **>30°C:** 25.0%
+
+Cold days were associated with a substantially higher migraine frequency.
+
+Hot weather did not increase migraine risk; however, the number of observations in this category was too small to draw reliable conclusions.
+
+Within this dataset:
+
+- Temperature (particularly cold weather) showed the strongest association with migraine occurrence.
+- Atmospheric pressure changes did not support the initial hypothesis.
+- Wind conditions showed no measurable influence.
+
+To validate these findings, additional data and further statistical analyses are required, including:
+
+- seasonality;
+- humidity;
+- sunlight exposure;
+- sleep.
+
+---
+
+## Future Development
+
+Continue collecting longitudinal migraine data.
+
+Integrate physiological data from a Garmin smartwatch.
+
+Additional variables:
+
+- sleep duration and quality;
+- heart rate variability (HRV);
+- resting heart rate;
+- stress level;
+- training load.
+
+### Objective
+
+Identify physiological changes occurring **24–72 hours before migraine attacks**.
