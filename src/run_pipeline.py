@@ -1,4 +1,4 @@
-"""Run the whole workflow: weather download -> preparation -> notebook.
+"""Run the whole workflow: weather download -> preparation -> notebook -> PDF report.
 
 Usage (from the project root):
     python src/run_pipeline.py                  # everything
@@ -6,7 +6,7 @@ Usage (from the project root):
     python src/run_pipeline.py --skip-notebook  # only rebuild the datasets
 
 Executing the notebook re-computes every result and refreshes the figures
-in images/.
+in images/; the PDF report for the physician is then rebuilt from those results.
 """
 
 import argparse
@@ -18,6 +18,7 @@ from jupyter_client.kernelspec import KernelSpec
 from jupyter_client.manager import KernelManager
 from nbclient import NotebookClient
 
+import build_report
 import download_weather
 import prepare_data
 import prepare_weather
@@ -64,6 +65,7 @@ def main() -> None:
     if not args.skip_notebook:
         execute_notebook(NOTEBOOK)
         print(f"Notebook executed: {NOTEBOOK.relative_to(BASE_DIR)}")
+        build_report.build()
 
 
 if __name__ == "__main__":

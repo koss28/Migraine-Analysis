@@ -40,13 +40,17 @@ data/
   weather_hourly.csv             # почасовая погода
   weather_daily.csv              # погода, агрегированная по дням
   weather_daily_api.csv          # солнечное сияние / радиация по дням из API
+  hypothesis_tests.csv           # все проверенные гипотезы со скорректированными p
 images/                          # графики, создаются ноутбуком
 notebooks/
   01_migraine_analysis.ipynb     # анализ
+reports/
+  01_migraine_analysis_report.pdf  # краткий отчёт для врача (на французском)
 src/
   download_weather.py            # загрузка погоды из Open-Meteo
   prepare_weather.py             # почасовая погода -> по дням
   prepare_data.py                # очистка дневника, объединение с погодой
+  build_report.py                # сборка PDF-отчёта
   run_pipeline.py                # запуск всего процесса
 ```
 
@@ -59,11 +63,11 @@ python -m venv .venv
 .venv\Scripts\activate          # Windows; на macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-python src/run_pipeline.py                  # загрузить погоду, собрать датасет, выполнить ноутбук
+python src/run_pipeline.py                  # загрузить погоду, собрать датасет, выполнить ноутбук, собрать PDF
 python src/run_pipeline.py --skip-download  # использовать уже загруженную погоду
 ```
 
-После добавления новых записей в Excel одна команда пересобирает датасет, пересчитывает все результаты в ноутбуке и обновляет графики в `images/`.
+После добавления новых записей в Excel одна команда пересобирает датасет, пересчитывает все результаты в ноутбуке, обновляет графики в `images/` и пересобирает PDF-отчёт для врача. PDF печатается через Edge или Chrome в фоновом режиме (если браузер не найден, укажите путь к нему в переменной `BROWSER`).
 
 ---
 

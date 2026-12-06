@@ -1,0 +1,28 @@
+hypothesis,test,p_value,p_holm,q_bh,significant_after_holm
+Trend over time,logistic regression,0.8166670699259578,1.0,0.9586961255652549,False
+Season,chi-square,0.5757114741458211,1.0,0.7402004667589128,False
+Weekend vs weekday,Fisher exact,0.0009763863521594115,0.0253860451561447,0.009606429153952848,True
+Day of week (7 groups),chi-square,0.035349140281364086,0.813030226471374,0.19088535751936608,False
+Night attack -> moderate/severe,Fisher exact,0.0002716224163029563,0.00733380524017982,0.007333805240179821,True
+Migraine today -> migraine tomorrow,Fisher exact,0.001067381017105872,0.026684525427646797,0.009606429153952848,True
+"Pressure change, same day (5 groups)",chi-square,0.24614848952663007,1.0,0.6308904748725818,False
+"Pressure fall > 5 hPa, lag 0",Fisher exact,0.05127782132846337,1.0,0.23075019597808516,False
+"Pressure fall > 5 hPa, lag 1",Fisher exact,0.4865165570948887,1.0,0.6960079147814825,False
+"Pressure fall > 5 hPa, lag 2",Fisher exact,0.8894276420527896,1.0,0.9747387796370036,False
+Temperature (4 groups),chi-square,0.10791724288381412,1.0,0.3836536876838439,False
+Frost day (≤ 0 °C) vs other days,Fisher exact,0.027401999590948023,0.6576479901827526,0.18496349723889915,False
+Temperature fall > 5 °C in 24 h,Fisher exact,1.0,1.0,1.0,False
+Mean wind speed (3 groups),chi-square,0.44312397945579163,1.0,0.6960079147814825,False
+Max wind gust (4 groups),chi-square,0.3271283943783757,1.0,0.6308904748725818,False
+Gusts > 50 km/h and pressure change > 5 hPa,Fisher exact,0.11367516672113892,1.0,0.3836536876838439,False
+Humidity (3 groups),chi-square,0.9362017651065687,1.0,0.9747387796370036,False
+Precipitation (4 groups),chi-square,0.489783347438821,1.0,0.6960079147814825,False
+Sunshine duration (4 groups),chi-square,0.9386373433541516,1.0,0.9747387796370036,False
+Severity vs temperature_mean,Mann-Whitney U,0.3164756257151504,1.0,0.6308904748725818,False
+Severity vs humidity_mean,Mann-Whitney U,0.17898159789346657,1.0,0.5369447936803997,False
+Severity vs pressure_mean,Mann-Whitney U,0.659610142038591,1.0,0.8095215379564527,False
+Severity vs pressure_change_24h,Mann-Whitney U,0.32470524192823835,1.0,0.6308904748725818,False
+Severity vs wind_speed_10m_mean,Mann-Whitney U,0.4344866135912986,1.0,0.6960079147814825,False
+Severity vs wind_gust_max,Mann-Whitney U,0.3153506446484924,1.0,0.6308904748725818,False
+Severity vs precipitation_sum,Mann-Whitney U,0.5533050087847105,1.0,0.7402004667589128,False
+Severity vs sunshine_hours,Mann-Whitney U,0.4075237365326979,1.0,0.6960079147814825,False
